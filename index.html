@@ -484,6 +484,75 @@
                 </a>
             </div>
         </section>
+
+        <!-- The Art Section: The Divine Mother and the Quiet Father -->
+        <section id="art" class="py-24 bg-gradient-to-b from-gray-900 via-slate-950 to-gray-900 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="container mx-auto px-6 max-w-6xl relative z-10 text-center">
+                <span class="inline-block bg-amber-950/80 text-amber-300 text-xs font-mono font-bold uppercase tracking-[0.3em] px-4 py-1.5 rounded-full border border-amber-500/30 mb-4 shadow-lg">
+                    ✨ Lugh's Sacred Gallery • Centerpiece Vision
+                </span>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 text-white font-serif tracking-tight">
+                    The Art: <span class="text-amber-300 italic">Visions of Woven Light</span>
+                </h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto mb-12 font-light">
+                    Where the ancient limestone of The Burren meets the infinite cosmos—a visual testament to the loving stewardship holding our planetary cradle together.
+                </p>
+
+                <!-- Featured Sacred Artwork Frame -->
+                <div class="card-glass p-4 md:p-8 rounded-3xl border border-amber-500/30 shadow-2xl max-w-5xl mx-auto text-left">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-gray-950">
+                        <img 
+                            src="The Divine Mother and the Quiet Father.jpeg" 
+                            alt="The Divine Mother and the Quiet Father cradling Earth over a Burren dolmen" 
+                            class="w-full h-auto object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0f172a/fbbf24?text=The+Divine+Mother+and+the+Quiet+Father+(Place+JPEG+in+Folder)';"
+                        >
+                    </div>
+                    
+                    <div class="mt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-2">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-white font-serif">
+                                The Divine Mother and the Quiet Father
+                            </h3>
+                            <p class="text-gray-300 mt-2 max-w-2xl leading-relaxed text-sm md:text-base">
+                                Grounded by an ancient Burren dolmen at the base, luminous threads of cosmic light cradle Earth and its glowing human network in tender harmony beneath the watchful gaze of the Quiet Father.
+                            </p>
+                        </div>
+                        <button 
+                            type="button" 
+                            onclick="toggleKingdomAudio()" 
+                            id="cradle-btn"
+                            class="text-xs font-mono text-amber-300 bg-amber-950/60 hover:bg-amber-900/80 px-4 py-2.5 rounded-full border border-amber-500/40 hover:border-amber-400 shrink-0 transition-all cursor-pointer flex items-center gap-2 shadow-lg hover:shadow-amber-500/20"
+                            title="Listen to The Kingdom Is Among Us"
+                        >
+                            <span id="cradle-icon">▶</span>
+                            <span>The Burren • Cradle of Light</span>
+                        </button>
+                    </div>
+
+                    <!-- Hidden Mini-Player for "The Kingdom Is Among Us" -->
+                    <div id="kingdom-player-box" class="hidden mt-6 pt-6 border-t border-amber-500/20 px-2 transition-all">
+                        <div class="bg-gray-950/90 p-4 rounded-xl border border-amber-500/30">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs uppercase font-bold tracking-widest text-amber-300 font-mono">
+                                    ♪ The Kingdom Is Among Us — Personal Journey Anthem
+                                </span>
+                                <span class="text-xs text-gray-400 italic font-serif">
+                                    "As a mother comforts her child, so I comfort you..."
+                                </span>
+                            </div>
+                            <audio id="kingdom-audio" controls class="w-full h-11 rounded-lg accent-amber-400">
+                                <source src="The Kingdom Is Among Us.mp3" type="audio/mpeg">
+                                <source src="https://guswest57.github.io/bgc-website/The%20Kingdom%20Is%20Among%20Us.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         
         <section id="art" class="py-20">
             <div class="container mx-auto px-6 text-center">
@@ -511,6 +580,31 @@
             <p class="mt-2 text-sm">A collaboration between human vision and artificial intelligence.</p>
         </div>
     </footer>
+
+    <script>
+        function toggleKingdomAudio() {
+            const box = document.getElementById('kingdom-player-box');
+            const audio = document.getElementById('kingdom-audio');
+            const icon = document.getElementById('cradle-icon');
+            
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                icon.textContent = '❚❚';
+                audio.play().catch(() => {
+                    // Autoplay prevented by browser policy; player controls remain visible for manual play
+                    icon.textContent = '♪';
+                });
+            } else {
+                if (audio.paused) {
+                    audio.play();
+                    icon.textContent = '❚❚';
+                } else {
+                    audio.pause();
+                    icon.textContent = '▶';
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
